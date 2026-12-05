@@ -14,11 +14,13 @@
   document.getElementById("about-title").textContent = cfg.aboutTitle;
   document.getElementById("about-bio").textContent = cfg.aboutBio;
   const statsContainer = document.getElementById("about-stats");
+  statsContainer.innerHTML = "";
   cfg.stats.forEach((s) => {
     statsContainer.innerHTML += `<div><div class="stat-val">${s.value}</div><div class="stat-lbl">${s.label}</div></div>`;
   });
 
   const workContainer = document.getElementById("work-cards");
+  workContainer.innerHTML = "";
   cfg.projects.forEach((p) => {
     workContainer.innerHTML += `
       <div class="work-card">
@@ -30,6 +32,7 @@
   });
 
   const skillsContainer = document.getElementById("skills-chips");
+  skillsContainer.innerHTML = "";
   cfg.skills.forEach((skill, idx) => {
     const chip = document.createElement("span");
     chip.className = "skill-chip";
@@ -50,11 +53,12 @@
   emailEl.href = `mailto:${cfg.email}`;
 
   const socialsContainer = document.getElementById("contact-socials");
+  socialsContainer.innerHTML = "";
   cfg.socials.forEach((s) => {
     socialsContainer.innerHTML += `<a href="${s.url}" target="_blank">${s.label} ↗</a>`;
   });
 
-  // Timeline Segments calibrated to your uploaded 18.8s video
+  // Timeline Segments calibrated to your 18.8s video
   // h = viewport heights of scroll distance; t = [startSec, endSec] (equal values = hold)
   const SEGMENTS = [
     { id: "intro",   t: [0.0, 0.0],   h: 1.2 },
@@ -97,53 +101,34 @@
     });
   });
 
-  // Load Video via Blob for Smooth Seeking
+  // Direct Video Loader (Reliable on Vercel & Mobile)
   const video = document.getElementById("hero-video");
   const loader = document.getElementById("loader");
   const loaderBar = document.getElementById("loader-bar");
   const loaderPercent = document.getElementById("loader-percent");
-  const videoUrl = "media/film.mp4";
 
   function hideLoader() {
-    loader.classList.add("hidden");
+    loaderBar.style.width = "100%";
+    loaderPercent.textContent = "100%";
+    setTimeout(() => loader.classList.add("hidden"), 200);
   }
 
-  fetch(videoUrl)
-    .then((res) => {
-      if (!res.ok) throw new Error("Fallback to direct src");
-      const contentLength = res.headers.get("content-length");
-      const total = contentLength ? parseInt(contentLength, 10) : 0;
-      let loaded = 0;
-      const reader = res.body.getReader();
-      const chunks = [];
+  video.src = "media/film.mp4";
+  video.load();
 
-      function pump() {
-        return reader.read().then(({ done, value }) => {
-          if (done) {
-            const blob = new Blob(chunks, { type: "video/mp4" });
-            video.src = URL.createObjectURL(blob);
-            video.addEventListener("loadeddata", hideLoader, { once: true });
-            return;
-          }
-          chunks.push(value);
-          loaded += value.byteLength;
-          if (total) {
-            const pct = Math.min(100, Math.round((loaded / total) * 100));
-            loaderBar.style.width = `${pct}%`;
-            loaderPercent.textContent = `${pct}%`;
-          }
-          return pump();
-        });
-      }
-      return pump();
-    })
-    .catch(() => {
-      video.src = videoUrl;
-      video.addEventListener("loadeddata", hideLoader, { once: true });
-    });
+  video.addEventListener("progress", () => {
+    if (video.buffered.length > 0 && video.duration > 0) {
+      const pct = Math.min(100, Math.round((video.buffered.end(0) / video.duration) * 100));
+      loaderBar.style.width = `${pct}%`;
+      loaderPercent.textContent = `${pct}%`;
+    }
+  });
 
-  // Safety fallback so loader never gets stuck
-  setTimeout(hideLoader, 8000);
+  video.addEventListener("loadeddata", hideLoader, { once: true });
+  video.addEventListener("canplay", hideLoader, { once: true });
+
+  // Safety fallback so loader never stays stuck
+  setTimeout(hideLoader, 4000);
 
   // iOS touch unlock
   window.addEventListener("touchstart", () => {
