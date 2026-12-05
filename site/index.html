@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div id="loader-name" class="loader-name">LOADING</div>
+      <div class="loader-bar-bg">
+        <div id="loader-bar" class="loader-bar"></div>
+      </div>
+      <div id="loader-percent" class="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div id="nav-brand" class="brand">PORTFOLIO</div>
+    <nav class="nav-links">
+      <button data-target="intro">Home</button>
+      <button data-target="about">About</button>
+      <button data-target="work">Work</button>
+      <button data-target="skills">Skills</button>
+      <button data-target="resume">Résumé</button>
+      <button data-target="contact">Contact</button>
+    </nav>
+    <div id="scroll-progress" class="scroll-progress"></div>
+  </header>
+
+  <!-- Fixed Video Stage -->
+  <div class="video-stage">
+    <div id="video-wrapper" class="video-wrapper">
+      <video id="hero-video" playsinline muted preload="auto"></video>
+      <!-- Optional subtle cover for bottom-right watermark -->
+      <div class="watermark-mask"></div>
+    </div>
+  </div>
+
+  <!-- Fixed Overlay Panels -->
+  <main class="overlay-stage">
+    <!-- 01. Intro -->
+    <section id="panel-intro" class="panel panel-intro">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1 class="hero-title">
+        <span id="intro-first">FIRST</span><br />
+        <span id="intro-last" class="accent">LAST</span>
+      </h1>
+      <p id="intro-role" class="hero-role">Role</p>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="intro-status">Status</span>
+      </div>
+    </section>
+
+    <!-- 02. About -->
+    <section id="panel-about" class="panel panel-about glass">
+      <span class="eyebrow accent">01 — ABOUT</span>
+      <h2 id="about-title">About Title</h2>
+      <p id="about-bio" class="body-copy">Bio text</p>
+      <div id="about-stats" class="stats-grid"></div>
+    </section>
+
+    <!-- 03. Work -->
+    <section id="panel-work" class="panel panel-work">
+      <span class="eyebrow accent">02 — SELECTED WORK</span>
+      <div id="work-cards" class="work-cards"></div>
+    </section>
+
+    <!-- 04. Skills -->
+    <section id="panel-skills" class="panel panel-skills">
+      <span class="eyebrow accent">03 — SKILLS & TOOLS</span>
+      <div id="skills-chips" class="skills-chips"></div>
+    </section>
+
+    <!-- 05. Résumé -->
+    <section id="panel-resume" class="panel panel-resume paper-card">
+      <span class="eyebrow dark-accent">04 — RÉSUMÉ</span>
+      <div class="resume-block">
+        <h3>EXPERIENCE</h3>
+        <p id="res-exp-role" class="bold"></p>
+        <p id="res-exp-sub" class="muted-dark"></p>
+      </div>
+      <div class="resume-block">
+        <h3>EDUCATION</h3>
+        <p id="res-edu-deg" class="bold"></p>
+        <p id="res-edu-sub" class="muted-dark"></p>
+      </div>
+      <a id="res-download" href="#" target="_blank" class="btn-dark">Download Résumé ↓</a>
+    </section>
+
+    <!-- 06. Contact -->
+    <section id="panel-contact" class="panel panel-contact">
+      <div id="contact-frame" class="contact-frame"></div>
+      <div class="contact-box glass">
+        <span class="eyebrow accent">05 — CONTACT</span>
+        <h2 id="contact-heading">LET'S CONNECT</h2>
+        <a id="contact-email" href="mailto:you@example.com" class="email-link">you@example.com</a>
+        <div id="contact-socials" class="social-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="scroll-hint">Scroll to begin ↓</div>
+
+  <!-- Virtual Scroll Track -->
+  <div id="scroll-track" class="scroll-track"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
